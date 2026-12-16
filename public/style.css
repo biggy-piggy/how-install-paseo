@@ -283,6 +283,7 @@ section h2,
   color: var(--green);
   border-radius: 12px;
 }
+li > .tip,
 section p + p,
 #node p + p {
   margin-top: 16px;
