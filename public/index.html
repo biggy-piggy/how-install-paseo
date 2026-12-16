@@ -7,7 +7,7 @@
     <title>Как установить Paseo на Mac с нуля</title>
     <meta
       name="description"
-      content="Пошаговая установка Paseo и Codex на новый Mac. От открытия Терминала до первого ответа в чате."
+      content="Пошаговая установка Paseo и Codex на новый Mac. От первого запуска Терминала до настройки Node.js и npm для плагинов."
     />
     <link rel="icon" href="terminal.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
@@ -38,7 +38,11 @@
             <a href="#s6">Войти в ChatGPT</a>
             <a href="#s7">Открыть проект в Paseo</a>
             <a href="#s8">Написать первое сообщение</a>
-            <a href="#node">Homebrew, nvm и Node.js</a>
+            <a href="#s9">Установить Homebrew</a>
+            <a href="#s10">Подключить Homebrew</a>
+            <a href="#s11">Настроить nvm и пути</a>
+            <a href="#s12">Установить Node.js и npm</a>
+            <a href="#s13">Перезапустить Paseo</a>
           </nav>
         </details>
       </div>
@@ -49,8 +53,8 @@
         <div>
           <h1>Как установить<br /><span>Paseo</span> на Mac</h1>
           <p>
-            За 8 шагов пройдём от первого запуска Терминала до ответа Codex в
-            чате Paseo.
+            За 13 шагов установим Paseo, получим первый ответ Codex и подготовим
+            Мак к работе с плагинами.
           </p>
         </div>
         <img src="mac.svg" width="380" height="280" alt="" />
@@ -72,8 +76,8 @@
             <p>
               В меню с яблоком в левом верхнем углу выбери
               <strong>«Об этом Mac»</strong>. Для Paseo нужна macOS 13 или
-              новее. Даже если у тебя самый первый чип Apple M1, ссылка на шаге
-              3 подойдёт.
+              новее. Для шагов 9–13 с Homebrew понадобится macOS 15 или новее и
+              чип Apple, начиная с M1.
             </p>
           </details>
         </div>
@@ -443,26 +447,57 @@ mkdir -p "$HOME/Documents/paseo-test" &amp;&amp; cd "$HOME/Documents/paseo-test"
         </div>
         <p class="tip">
           <strong
-            >Получила в ответ <code>paseo-test</code>? Всё, работает.</strong
+            >Получила в ответ <code>paseo-test</code>? Всё, работает!</strong
           >
-          В следующий раз просто открывай Paseo через <kbd>⌘ пробел</kbd>.
-          Заново вводить команды не нужно.
+          В следующий раз открывай Paseo через <kbd>⌘ пробел</kbd>. Или закрепи
+          эту чудную бабочку
+          <img
+            class="dock-icon"
+            src="paseo-icon.png"
+            width="23"
+            height="23"
+            alt=""
+          />
+          в Dock, чтобы запускать Paseo одним кликом.
+        </p>
+        <p>
+          Пока Paseo открыт, зажми <kbd>Control</kbd> и кликни по его значку на
+          панели внизу экрана. Выбери
+          <strong>«Параметры» → «Оставить в Dock»</strong>. Вот как это выглядит
+          у меня.
+        </p>
+        <a
+          class="dock"
+          href="paseo-dock.png"
+          target="_blank"
+          rel="noopener"
+          aria-label="Открыть скриншот Dock в полном размере"
+        >
+          <img
+            src="paseo-dock.png"
+            alt="В Dock у меня Paseo пятый слева. Это белая бабочка на чёрном фоне."
+            width="2000"
+            height="120"
+            loading="lazy"
+          />
+        </a>
+        <p class="tip">
+          <strong>Зачем ещё несколько шагов?</strong> Дальше настроим Node.js и
+          npm. Они понадобятся для твоих будущих плагинов в Paseo. Плагины — это
+          основа его удобства 😄
         </p>
       </section>
-      <details id="node">
-        <summary>Дополнительно · Homebrew, nvm и Node.js</summary>
+      <section id="s9">
+        <h2><span class="step">09</span>Устанавливаешь Homebrew 🍺</h2>
         <p>
-          Если тебе нужен только Paseo с Codex, на этом можно закончить. Если
-          собираешься запускать проекты, в которых просят выполнить
-          <code>npm install</code> или <code>npm run dev</code>, поставь ещё
-          Node.js. Через nvm потом можно будет менять его версию.
+          Это то самое «пиво». Через него мы установим nvm. Для следующих шагов
+          нужен Мак с чипом Apple и macOS 15 или новее. Если уже поставила
+          Homebrew и команда <code>brew --version</code> показывает версию в
+          новом окне Терминала, переходи к шагу 11.
         </p>
-        <h3>Ставишь Homebrew 🍺</h3>
         <p>
-          Это то самое «пиво». Через него мы установим nvm. Эти команды
-          рассчитаны на Мак с чипом Apple и macOS 15 или новее. Если Homebrew
-          уже установлен и команда <code>brew --version</code> показывает
-          версию, переходи к установке nvm.
+          Открой обычный Терминал на Маке через <kbd>⌘ пробел</kbd>, как в
+          первом шаге. Сам Paseo пока можно оставить открытым.
         </p>
         <p>
           Открываешь
@@ -491,7 +526,9 @@ mkdir -p "$HOME/Documents/paseo-test" &amp;&amp; cd "$HOME/Documents/paseo-test"
           просто нажми <kbd>Enter</kbd> ещё раз. Дальше жди, пока появятся
           <code>Installation successful!</code> и <code>Next steps</code>.
         </p>
-        <h3>Подключаешь Homebrew к Терминалу</h3>
+      </section>
+      <section id="s10">
+        <h2><span class="step">10</span>Подключаешь Homebrew к Терминалу</h2>
         <p>
           Под <strong>Next steps</strong> установщик подсказывает, как
           подключить Homebrew. На новом Маке с чипом Apple достаточно выполнить
@@ -530,15 +567,23 @@ echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
           через <kbd>⌘ N</kbd> и проверь ещё раз. Если не помогло, вернись к
           подсказкам <strong>Next steps</strong> в первом окне.
         </p>
-        <h3>Ставишь nvm и Node.js</h3>
-        <p>Установи nvm через Homebrew.</p>
+      </section>
+      <section id="s11">
+        <h2><span class="step">11</span>Ставишь nvm и настраиваешь пути</h2>
+        <p>
+          <strong>nvm</strong> поможет установить Node.js и запомнит, какую
+          версию запускать. Скопируй в обычный Терминал на Маке и выполни.
+        </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
           </div>
           <pre>brew install nvm</pre>
         </div>
-        <p>Теперь создай папку для версий Node.js.</p>
+        <p>
+          Дождись окончания установки. Теперь создай папку, в которой nvm будет
+          хранить версии Node.js.
+        </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
@@ -546,19 +591,34 @@ echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
           <pre>mkdir -p "$HOME/.nvm"</pre>
         </div>
         <p>
-          Следующая команда добавит две строки в настройки Терминала. Выполни её
-          один раз, чтобы nvm загружался в каждом новом окне.
+          <strong>А вот этот блок скопируй целиком</strong>, от
+          <code>for</code> до <code>done</code>. Вставь в Терминал и нажми
+          <kbd>Enter</kbd>. Он добавит настройки в два файла,
+          <code>.zprofile</code> и <code>.zshrc</code>. Так при запуске
+          Терминала и Paseo будет загружаться nvm, а он добавит папку с Node.js
+          и npm в список путей <code>PATH</code>.
         </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
           </div>
           <pre>
-printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"' &gt;&gt; ~/.zshrc</pre>
+for file in ~/.zprofile ~/.zshrc; do
+  grep -qF '# Paseo: nvm' "$file" 2&gt;/dev/null &amp;&amp; continue
+  cat &gt;&gt; "$file" &lt;&lt;'EOF'
+
+# Paseo: nvm
+export NVM_DIR="$HOME/.nvm"
+if ! command -v nvm &gt;/dev/null &amp;&amp; [ -s /opt/homebrew/opt/nvm/nvm.sh ]; then
+  source /opt/homebrew/opt/nvm/nvm.sh
+fi
+EOF
+done</pre>
         </div>
         <p>
-          Нажми <kbd>⌘ N</kbd> в Терминале. В новом окне проверь, что nvm
-          появился.
+          Если снова появился <code>%</code> и больше ничего, всё нормально.
+          Нажми <kbd>⌘ N</kbd> и проверь в <strong>новом</strong> окне
+          Терминала.
         </p>
         <div class="snippet">
           <div class="bar">
@@ -567,8 +627,18 @@ printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nv
           <pre>nvm --version</pre>
         </div>
         <p>
-          Если появились цифры, ставь версию Node.js с длительной поддержкой.
-          Вместе с ней установится npm.
+          Увидела номер версии? Продолжай в этом же окне. Если написано
+          <code>command not found: nvm</code>, проверь, что установка через
+          <code>brew install nvm</code> закончилась без ошибок и ты вставила
+          весь блок до <code>done</code>.
+        </p>
+      </section>
+      <section id="s12">
+        <h2><span class="step">12</span>Устанавливаешь Node.js и npm</h2>
+        <p>
+          Сначала ставим последнюю версию
+          <strong>Node.js с длительной поддержкой (LTS)</strong>. Вместе с ней
+          установится npm. Он нужен, чтобы скачивать пакеты для плагинов.
         </p>
         <div class="snippet">
           <div class="bar">
@@ -577,21 +647,107 @@ printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nv
           <pre>nvm install --lts</pre>
         </div>
         <p>
-          После установки открой ещё одно окно Терминала через <kbd>⌘ N</kbd> и
-          проверь обе программы.
+          Дождись строки <code>Now using node</code> с номером версии. Теперь
+          сделай эту версию основной, чтобы и после перезапуска Paseo знал, где
+          её искать.
         </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
           </div>
-          <pre>node --version &amp;&amp; npm --version</pre>
+          <pre>nvm alias default "$(nvm current)"</pre>
         </div>
         <p>
-          Появились две строки с номерами версий — готово. Если Paseo был
-          открыт, закрой его через <kbd>⌘ Q</kbd> и открой заново, чтобы он тоже
-          увидел Node.js.
+          Версия npm в комплекте с Node.js может быть постарше. Обнови её до
+          последней стабильной. Вводить <code>sudo</code> не нужно.
         </p>
-      </details>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>npm install -g npm@latest</pre>
+        </div>
+        <p>
+          Проверь, что Мак находит обе программы при запуске новой оболочки, как
+          это делает Paseo. Скопируй строку целиком.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+/bin/zsh -ilc 'command -v node &amp;&amp; command -v npm &amp;&amp; node --version &amp;&amp; npm --version'</pre>
+        </div>
+        <p>
+          Сначала увидишь два пути с <code>.nvm/versions/node/</code> внутри.
+          Один заканчивается на <code>/bin/node</code>, второй на
+          <code>/bin/npm</code>. Ниже появятся два номера версий. На 16 декабря
+          2026 года это <strong>Node.js v26.15.0 LTS</strong> и
+          <strong>npm 12.2.3</strong>. Если у тебя цифры новее, всё отлично.
+        </p>
+        <p>
+          Если видишь другие пути или команда ничего не вывела, открой новое
+          окно Терминала, вернись к проверке <code>nvm --version</code> в шаге
+          11 и убедись, что дошла до команды <code>nvm alias default</code> на
+          этом шаге.
+        </p>
+      </section>
+      <section id="s13">
+        <h2>
+          <span class="step">13</span>Перезапускаешь Paseo и проверяешь пути
+        </h2>
+        <p class="tip">
+          <strong>Важно! Полностью закрой Paseo через ⌘ Q.</strong> Сначала
+          дождись, пока агент закончит работу. Нажми на окно Paseo, зажми
+          <kbd>⌘</kbd> и нажми <kbd>Q</kbd>. Красный крестик может закрыть
+          только окно. При новом запуске Paseo заново прочитает пути к Node.js и
+          npm.
+        </p>
+        <ol>
+          <li>
+            Если закрепила бабочку в Dock, нажми на неё. Или нажми
+            <kbd>⌘ пробел</kbd>, напиши <strong>Paseo</strong> и нажми
+            <kbd>Enter</kbd>.
+          </li>
+          <li>
+            Открой проект <strong>paseo-test</strong> и рабочую область, в
+            которой ты переписывалась с Codex.
+          </li>
+          <li>
+            Выбери <strong>New terminal</strong>. В этот раз команда нужна прямо
+            в новом терминале <strong>внутри Paseo</strong>. Вставь её туда и
+            нажми <kbd>Enter</kbd>.
+          </li>
+        </ol>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал Paseo</span
+            ><button type="button">Скопировать</button>
+          </div>
+          <pre>
+command -v node &amp;&amp; command -v npm &amp;&amp; node --version &amp;&amp; npm --version</pre>
+        </div>
+        <p class="tip">
+          <strong>Пути и версии совпали с шагом 12? Готово!</strong> Теперь
+          Paseo видит Node.js и npm. Можно переходить к плагинам 😄
+        </p>
+        <p>
+          Если вместо этого появилась ошибка или нет четырёх строк, проверь, что
+          ты полностью вышла из Paseo через <kbd>⌘ Q</kbd> и после запуска
+          открыла именно <strong>New terminal</strong>. Если не помогло, открой
+          <strong
+            >Settings → имя твоего Мака → Providers → Codex → Diagnostic
+            report</strong
+          >. В строке <strong>Daemon PATH</strong> ищи папку с шага 12, которая
+          заканчивается на <code>/bin</code>. Если её нет,
+          <a
+            href="https://paseo.sh/docs/troubleshooting.md"
+            target="_blank"
+            rel="noopener"
+            >вот как Paseo ищет программы</a
+          >.
+        </p>
+      </section>
       <footer>
         <h2>Официальные инструкции</h2>
         <p>
@@ -600,6 +756,13 @@ printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nv
             target="_blank"
             rel="noopener"
             >Инструменты Apple</a
+          >
+          ·
+          <a
+            href="https://support.apple.com/ru-ru/guide/mac-help/mh35859/mac"
+            target="_blank"
+            rel="noopener"
+            >Панель Dock</a
           >
           ·
           <a href="https://brew.sh/" target="_blank" rel="noopener">Homebrew</a>
@@ -651,6 +814,27 @@ printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nv
             target="_blank"
             rel="noopener"
             >Команды nvm</a
+          >
+          ·
+          <a
+            href="https://nodejs.org/en/download"
+            target="_blank"
+            rel="noopener"
+            >Node.js LTS</a
+          >
+          ·
+          <a
+            href="https://github.com/npm/cli/releases/latest"
+            target="_blank"
+            rel="noopener"
+            >Стабильная версия npm</a
+          >
+          ·
+          <a
+            href="https://paseo.sh/docs/plugins.md"
+            target="_blank"
+            rel="noopener"
+            >Плагины Paseo</a
           >
         </p>
       </footer>

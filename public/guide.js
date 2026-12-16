@@ -1,16 +1,7 @@
 const contents = document.querySelector(".contents");
-const extra = document.querySelector("#node");
-
-function revealExtra() {
-  if (location.hash === "#node") extra.open = true;
-}
-
-revealExtra();
-window.addEventListener("hashchange", revealExtra);
 document.addEventListener("click", (event) => {
   if (!contents.contains(event.target) || event.target.closest("a"))
     contents.open = false;
-  if (event.target.closest('a[href="#node"]')) extra.open = true;
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && contents.open) {
