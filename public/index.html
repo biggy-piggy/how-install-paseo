@@ -700,15 +700,35 @@ done</pre>
             <kbd>Enter</kbd>.
           </li>
           <li>
-            Открой проект <strong>paseo-test</strong> и рабочую область, в
-            которой ты переписывалась с Codex.
+            Открой проект <strong>paseo-test</strong> и нажми
+            <strong>«Новое рабочее пространство»</strong> (New workspace).
           </li>
           <li>
-            Выбери <strong>New terminal</strong>. В этот раз команда нужна прямо
-            в новом терминале <strong>внутри Paseo</strong>. Вставь её туда и
-            нажми <kbd>Enter</kbd>.
+            Справа над полем сообщения нажми <strong>«Чат»</strong> (Chat) и
+            выбери <strong>«Терминал»</strong> (Terminal).
           </li>
         </ol>
+        <a
+          class="terminal-menu"
+          href="paseo-terminal.png"
+          target="_blank"
+          rel="noopener"
+          aria-label="Открыть скриншот меню «Чат» в полном размере"
+        >
+          <span>
+            <img
+              src="paseo-terminal.png"
+              width="1750"
+              height="866"
+              loading="lazy"
+              alt="В меню «Чат» справа выбери строку «Терминал» со значком >_ над Claude Code."
+            />
+          </span>
+        </a>
+        <p>
+          Скопируй команду ниже, вставь её в открывшийся терминал
+          <strong>внутри Paseo</strong> и нажми <kbd>Enter</kbd>.
+        </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал Paseo</span
@@ -724,7 +744,8 @@ command -v node &amp;&amp; command -v npm &amp;&amp; node --version &amp;&amp; n
         <p>
           Если вместо этого появилась ошибка или нет четырёх строк, проверь, что
           ты полностью вышла из Paseo через <kbd>⌘ Q</kbd> и после запуска
-          открыла именно <strong>New terminal</strong>. Если не помогло, открой
+          открыла новый <strong>терминал внутри Paseo</strong>. Если не помогло,
+          открой
           <strong
             >Settings → имя твоего Мака → Providers → Codex → Diagnostic
             report</strong

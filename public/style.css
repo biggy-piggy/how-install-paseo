@@ -419,19 +419,25 @@ pre {
   vertical-align: middle;
   border-radius: 6px;
 }
-.dock {
-  /* Keep the highlight on Paseo when the edges are cropped on narrow screens. */
-  --icon-x: 26.9%;
+.dock,
+.terminal-menu {
   display: block;
   position: relative;
   border-radius: 10px;
   margin: 12px 0 20px;
   cursor: zoom-in;
 }
-.dock img {
+.dock img,
+.terminal-menu img {
   display: block;
   width: 100%;
   height: auto;
+}
+.dock {
+  /* Keep the highlight on Paseo when the edges are cropped on narrow screens. */
+  --icon-x: 26.9%;
+}
+.dock img {
   min-height: 48px;
   object-fit: cover;
   object-position: var(--icon-x) center;
@@ -448,6 +454,31 @@ pre {
   border-radius: 29%;
   outline: 2px solid #fff;
   box-shadow: 0 0 0 4px var(--green);
+}
+.terminal-menu {
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+/* Keep the right-hand menu legible on phones. */
+.terminal-menu span {
+  position: relative;
+  flex: 0 0 max(100%, 640px);
+  min-width: 0;
+}
+.terminal-menu span::before,
+.terminal-menu span::after {
+  content: "";
+  position: absolute;
+  border-radius: 6px;
+  outline: 2px solid #6bf1bd;
+  background: #6bf1bd12;
+}
+.terminal-menu span::before {
+  inset: 21% 5.5% 71.4% 86.4%;
+}
+.terminal-menu span::after {
+  inset: 43.5% 5.4% 50% 66%;
 }
 .chat pre {
   font: inherit;
