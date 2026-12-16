@@ -224,8 +224,10 @@ aside h2 {
 }
 .requirements summary {
   color: #89520d;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: clamp(17px, 5vw, 21px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-height: 44px;
   gap: 9px;
   width: fit-content;
 }
