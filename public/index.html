@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eef5f8" />
+    <title>Как установить Paseo на Mac с нуля</title>
+    <meta
+      name="description"
+      content="Пошаговая установка Paseo и Codex на новый Mac. От открытия Терминала до первого ответа в чате."
+    />
+    <link rel="icon" href="terminal.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="guide.js"></script>
+    <script type="module" src="winter.js"></script>
+  </head>
+  <body id="top">
+    <canvas class="winter" aria-hidden="true"></canvas>
+    <header>
+      <div class="wrap toolbar">
+        <a class="brand" href="#top"
+          ><img src="terminal.svg" width="32" height="32" alt="" />Paseo<span
+            >Гайд для macOS</span
+          ></a
+        >
+        <details class="contents">
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1" /></svg
+            >Все шаги
+          </summary>
+          <nav aria-label="Шаги установки">
+            <a href="#s1">Открыть Терминал</a>
+            <a href="#s2">Поставить инструменты Apple</a>
+            <a href="#s3">Установить Homebrew</a>
+            <a href="#s4">Настроить brew</a>
+            <a href="#s5">Установить Paseo и Codex</a>
+            <a href="#s6">Войти в ChatGPT</a>
+            <a href="#s7">Создать проект</a>
+            <a href="#s8">Написать первое сообщение</a>
+            <a href="#node">Дополнительно · nvm и Node.js</a>
+          </nav>
+        </details>
+      </div>
+      <div class="progress"></div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Как установить<br /><span>Paseo</span> на Mac</h1>
+          <p>
+            За 8 шагов пройдём от первого запуска Терминала до ответа Codex в
+            чате Paseo.
+          </p>
+        </div>
+        <img src="mac.svg" width="380" height="280" alt="" />
+      </div>
+      <aside>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9ZM10 21h4M9 8a3 3 0 0 1 3-3"
+          />
+        </svg>
+        <div>
+          <h2>Перед началом</h2>
+          <p>
+            Понадобятся Mac с чипом Apple и macOS 15 или новее, Wi-Fi, пароль от
+            Мака и аккаунт ChatGPT с доступом к Codex.
+          </p>
+          <details class="requirements">
+            <summary>Подойдёт ли мой Mac?</summary>
+            <p>
+              Нажми на яблоко в левом верхнем углу экрана и выбери
+              <strong>«Об этом Mac»</strong>. Гайд рассчитан на macOS 15 или
+              новее и чип Apple, например <strong>Apple M4</strong>. Цифра у
+              тебя может быть другой. Для Intel команды настройки Homebrew
+              отличаются.
+            </p>
+          </details>
+        </div>
+      </aside>
+      <section id="s1">
+        <h2><span class="step">01</span>Открываешь Терминал</h2>
+        <p>
+          Нажми <kbd>⌘ Command</kbd> + <kbd>Пробел</kbd>. В появившейся строке
+          поиска напиши <strong>Терминал</strong> или
+          <strong>Terminal</strong> и нажми <kbd>Enter</kbd>. На Маке эта
+          клавиша ещё называется <strong>Return</strong> или <strong>↩</strong>.
+        </p>
+        <div class="spotlight" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" />
+          </svg>
+          Терминал<span></span><i>&gt;_</i>
+        </div>
+        <p>
+          Откроется окно с текстом. Внизу увидишь что-то вроде
+          <code>misha@MacBook-Air ~ %</code>. Имя у тебя будет своё. После
+          процента мигает курсор. Сюда будем вставлять команды.
+        </p>
+        <p>
+          <strong>Как выполнить команду?</strong> Нажимаешь «Скопировать» рядом
+          с ней, кликаешь по окну Терминала, нажимаешь <kbd>⌘ V</kbd>, потом
+          <kbd>Enter</kbd>. Всё. Сам знак <code>%</code> копировать не надо.
+        </p>
+        <p>
+          Вставляй по одному блоку. Если длинная команда перенеслась на две
+          строки, всё нормально. Пока бежит текст, просто жди. Обычно можно
+          продолжать, когда внизу снова появилась строка с <code>%</code> и нет
+          сообщения об ошибке.
+        </p>
+      </section>
+      <section id="s2">
+        <h2><span class="step">02</span>Ставишь инструменты Apple</h2>
+        <p>
+          Вот первая команда. Копируешь, вставляешь в Терминал и нажимаешь
+          <kbd>Enter</kbd>.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>xcode-select --install</pre>
+        </div>
+        <p>
+          Всплывёт окошко про установку инструментов командной строки. Нажимаешь
+          <strong>Установить → Принимаю</strong>. Ждёшь, пока всё скачается,
+          потом нажимаешь <strong>Готово</strong>. Полный Xcode из App Store
+          скачивать не нужно.
+        </p>
+        <p class="tip">
+          <strong>Тут есть нюанс.</strong> Знак <code>%</code> может вернуться
+          сразу. На этом шаге дождись именно кнопки «Готово» в отдельном окошке.
+          Если написано <code>already installed</code>, инструменты уже стоят.
+        </p>
+        <p>Теперь проверь в Терминале.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>xcode-select -p</pre>
+        </div>
+        <p>
+          Увидел <code>/Library/Developer/CommandLineTools</code> — идём дальше.
+        </p>
+      </section>
+      <section id="s3">
+        <h2><span class="step">03</span>Ставишь Homebrew</h2>
+        <p>Это то самое «пиво». Через него мы установим сразу две программы.</p>
+        <p>
+          Открываешь
+          <a href="https://brew.sh/" target="_blank" rel="noopener">brew.sh</a>.
+          Под <strong>Install Homebrew</strong> справа от длинной команды есть
+          кнопка копирования. Нажми её. Можно скопировать и отсюда, команда та
+          же.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
+        </div>
+        <p>Вставляешь в Терминал, нажимаешь <kbd>Enter</kbd>.</p>
+        <p class="tip">
+          <strong>Появилось <code>Password:</code>?</strong> Проверь раскладку и
+          набери пароль от Мака. На экране вообще ничего не появится. Даже
+          звёздочек. Курсор тоже не сдвинется. Просто допечатай пароль и нажми
+          <kbd>Enter</kbd>. Если видишь <code>Sorry, try again</code>, введи его
+          ещё раз.
+        </p>
+        <p>
+          Когда увидишь просьбу нажать <strong>RETURN</strong> для продолжения,
+          просто нажми <kbd>Enter</kbd> ещё раз. Дальше жди, пока появятся
+          <code>Installation successful!</code> и <code>Next steps</code>.
+        </p>
+      </section>
+      <section id="s4">
+        <h2><span class="step">04</span>Настраиваешь brew</h2>
+        <p>
+          Под <strong>Next steps</strong> установщик подсказывает, как
+          подключить Homebrew. На новом Маке с чипом Apple достаточно выполнить
+          две команды ниже. Если уже выполнил подсказки из Терминала, сразу
+          переходи к проверке.
+        </p>
+        <p>Сначала сохрани настройку для новых окон Терминала.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
+        </div>
+        <p>Теперь включи её в этом окне.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>eval "$(/opt/homebrew/bin/brew shellenv zsh)"</pre>
+        </div>
+        <p>
+          Обе команды могут ничего не написать. Так и задумано.
+          <strong>Перезагружать Мак не нужно.</strong> Проверь, что всё
+          получилось.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>brew --version</pre>
+        </div>
+        <p>
+          Если видишь <code>Homebrew</code> и цифры, всё готово. Если видишь
+          <code>command not found: brew</code>, открой новое окно Терминала
+          через <kbd>⌘ N</kbd> и проверь ещё раз. Если не помогло, вернись к
+          подсказкам <strong>Next steps</strong> в первом окне.
+        </p>
+      </section>
+      <section id="s5">
+        <h2><span class="step">05</span>Ставишь Paseo и Codex</h2>
+        <p>Одна команда установит обе программы.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>brew install --cask paseo codex</pre>
+        </div>
+        <p>
+          Дождись сообщения об успешной установке каждой программы и возвращения
+          <code>%</code>. Значок Paseo появится в «Программах». Отдельного
+          значка Codex можешь не искать, мы поставили версию для Терминала.
+        </p>
+        <p>Пока не открывай Paseo. Сначала войдём в аккаунт.</p>
+      </section>
+      <section id="s6">
+        <h2><span class="step">06</span>Входишь в ChatGPT</h2>
+        <p>В том же Терминале выполни команду.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>codex login</pre>
+        </div>
+        <p>
+          Откроется браузер. Войди в свой аккаунт ChatGPT и подтверди вход в
+          Codex. Если браузер сам не открылся, скопируй ссылку, которую выдал
+          Терминал, вставь в адресную строку Safari и нажми <kbd>Enter</kbd>.
+          Ссылку никому не пересылай.
+        </p>
+        <p>
+          Когда браузер сообщит, что вход выполнен, вернись в Терминал. Дождись
+          <code>%</code> и проверь вход.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>codex login status</pre>
+        </div>
+        <p>
+          Видишь <code>Logged in</code> и упоминание ChatGPT — отлично. Если
+          написано <code>Not logged in</code>, повтори
+          <code>codex login</code> и пройди вход до конца.
+        </p>
+      </section>
+      <section id="s7">
+        <h2>
+          <span class="step">07</span>Открываешь Paseo и создаёшь первый проект
+        </h2>
+        <p>
+          Снова нажимаешь <kbd>⌘ пробел</kbd>, пишешь <strong>Paseo</strong> и
+          жмёшь <kbd>Enter</kbd>. Если Мак спросит, точно ли открыть загруженное
+          из интернета приложение, нажми <strong>Открыть</strong>.
+        </p>
+        <ol>
+          <li>
+            На экране <strong>Welcome to Paseo</strong> выбери понравившуюся
+            тему и нажми <strong>Continue</strong>.
+          </li>
+          <li>
+            На экране <strong>Your providers</strong> найди
+            <strong>Codex</strong>. Если он доступен, жми
+            <strong>Continue</strong>. Если рядом написано
+            <strong>Not installed</strong>, загляни в подсказку ниже.
+          </li>
+          <li>
+            На экране <strong>Add your projects</strong> нажми
+            <strong>Add project → New folder</strong>. Если уже видишь главное
+            окно, ищи <strong>Add project</strong> слева.
+          </li>
+          <li>
+            Впиши имя папки <code>paseo-test</code>. Место можно оставить как
+            есть. Нажми <strong>Create project</strong>. Для пробы хватит пустой
+            папки, подключать GitHub не нужно.
+          </li>
+          <li>
+            Если остались экраны про агентов и телефон, их можно пройти через
+            <strong>Continue</strong> и <strong>Finish</strong>. Подключать
+            телефон для работы на Маке не обязательно.
+          </li>
+        </ol>
+        <p>
+          <strong>Если Paseo не видит Codex</strong>, нажми <kbd>⌘ Q</kbd> в
+          окне Paseo. Так ты полностью закроешь приложение. Открой Терминал,
+          нажми <kbd>⌘ N</kbd> и в новом окне выполни
+          <code>codex --version</code>. Если появились цифры, снова открой Paseo
+          и нажми
+          <strong
+            >Settings → имя твоего Мака → Providers → Codex → Refresh</strong
+          >. Если команда не найдена, сначала проверь, закончилась ли установка
+          на шаге 5.
+        </p>
+      </section>
+      <section id="s8">
+        <h2><span class="step">08</span>Отправляешь первое сообщение</h2>
+        <p>
+          Нажми <strong>New workspace</strong> и выбери проект
+          <strong>paseo-test</strong>. Если он уже выбран, оставь как есть. Если
+          есть пункт <strong>Isolation</strong>, выбери
+          <strong>Project directory</strong>. Так агент будет работать в той
+          самой пустой папке.
+        </p>
+        <p>
+          Рядом с полем сообщения выбери <strong>Codex</strong>. Модель можно
+          оставить предложенную. Если ты уже внутри проекта и поля ввода нет,
+          нажми <strong>New agent</strong>.
+        </p>
+        <p>
+          Вот это вставь <strong>в чат Paseo</strong> и нажми на стрелку
+          отправки.
+        </p>
+        <div class="snippet chat">
+          <div class="bar">
+            <span>Чат Paseo</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+Привет! Как называется папка, в которой ты сейчас работаешь? Назови только папку. Ничего не создавай и не меняй.</pre>
+        </div>
+        <p class="tip">
+          <strong
+            >Получил в ответ <code>paseo-test</code>? Всё, работает.</strong
+          >
+          В следующий раз просто открывай Paseo через <kbd>⌘ пробел</kbd>.
+          Заново вводить команды не нужно.
+        </p>
+      </section>
+      <details id="node">
+        <summary>Дополнительно · nvm и Node.js</summary>
+        <p>
+          Если тебе нужен только Paseo с Codex, на этом можно закончить. Если
+          собираешься запускать проекты, в которых просят выполнить
+          <code>npm install</code> или <code>npm run dev</code>, поставь ещё
+          Node.js. Через nvm потом можно будет менять его версию.
+        </p>
+        <p>Открой Терминал и установи nvm через Homebrew.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>brew install nvm</pre>
+        </div>
+        <p>Теперь создай папку для версий Node.js.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>mkdir -p "$HOME/.nvm"</pre>
+        </div>
+        <p>
+          Следующая команда добавит две строки в настройки Терминала. Выполни её
+          один раз, чтобы nvm загружался в каждом новом окне.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"' &gt;&gt; ~/.zshrc</pre>
+        </div>
+        <p>
+          Нажми <kbd>⌘ N</kbd> в Терминале. В новом окне проверь, что nvm
+          появился.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>nvm --version</pre>
+        </div>
+        <p>
+          Если появились цифры, ставь версию Node.js с длительной поддержкой.
+          Вместе с ней установится npm.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>nvm install --lts</pre>
+        </div>
+        <p>
+          После установки открой ещё одно окно Терминала через <kbd>⌘ N</kbd> и
+          проверь обе программы.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>node --version &amp;&amp; npm --version</pre>
+        </div>
+        <p>
+          Появились две строки с номерами версий — готово. Если Paseo был
+          открыт, закрой его через <kbd>⌘ Q</kbd> и открой заново, чтобы он тоже
+          увидел Node.js.
+        </p>
+      </details>
+      <footer>
+        <h2>Официальные инструкции</h2>
+        <p>
+          <a
+            href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/"
+            target="_blank"
+            rel="noopener"
+            >Инструменты Apple</a
+          >
+          ·
+          <a href="https://brew.sh/" target="_blank" rel="noopener">Homebrew</a>
+          ·
+          <a href="https://paseo.sh/download" target="_blank" rel="noopener"
+            >Paseo Desktop</a
+          >
+          ·
+          <a
+            href="https://formulae.brew.sh/cask/codex"
+            target="_blank"
+            rel="noopener"
+            >Codex через Homebrew</a
+          >
+          ·
+          <a
+            href="https://paseo.sh/docs/supported-providers/codex.md"
+            target="_blank"
+            rel="noopener"
+            >Вход в Codex</a
+          >
+          ·
+          <a
+            href="https://paseo.sh/docs/workspaces.md"
+            target="_blank"
+            rel="noopener"
+            >Проекты в Paseo</a
+          >
+          ·
+          <a
+            href="https://paseo.sh/docs/troubleshooting.md"
+            target="_blank"
+            rel="noopener"
+            >Если Paseo не видит агента</a
+          >
+          ·
+          <a
+            href="https://formulae.brew.sh/formula/nvm"
+            target="_blank"
+            rel="noopener"
+            >nvm через Homebrew</a
+          >
+          ·
+          <a
+            href="https://github.com/nvm-sh/nvm#usage"
+            target="_blank"
+            rel="noopener"
+            >Команды nvm</a
+          >
+        </p>
+      </footer>
+    </main>
+    <audio loop preload="none" src="jingle-bell-rock.mp3"></audio>
+    <div class="player">
+      <canvas class="mini" width="216" height="100" aria-hidden="true"></canvas>
+      <span id="track" role="status"
+        ><b>Jingle Bell Rock</b> <span>Bobby Helms</span></span
+      >
+      <button
+        class="sound"
+        type="button"
+        aria-label="Включить музыку"
+        aria-describedby="track"
+        data-playing="false"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 4 5.8 9H2.5v6h3.3l5.2 5Z" />
+          <path class="off" d="m16 9 6 6m0-6-6 6" />
+          <path class="on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+        </svg>
+      </button>
+    </div>
+  </body>
+</html>

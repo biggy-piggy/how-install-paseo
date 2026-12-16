@@ -1,0 +1,82 @@
+<svg viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="cream" x2=".3" y2="1">
+      <stop stop-color="#fffcef"/><stop offset="1" stop-color="#f2e6ce"/>
+    </linearGradient>
+    <linearGradient id="screen" x2=".3" y2="1">
+      <stop stop-color="#123538"/><stop offset="1" stop-color="#1b5350"/>
+    </linearGradient>
+    <linearGradient id="velvet" x2=".6" y2=".9">
+      <stop stop-color="#ff6753"/><stop offset="1" stop-color="#e43e3b"/>
+    </linearGradient>
+    <path id="shine" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2 -9 0Q-1 -2 0 -12Z" fill="#ffbf3e" stroke="#e89821" stroke-width="1.2"/>
+    <g id="snow" stroke="#91bcc9" stroke-linecap="round" stroke-width="2">
+      <path id="stem" d="M0 -12V12M-3 -9L0 -6L3 -9M-3 9L0 6L3 9"/>
+      <use href="#stem" transform="rotate(60)"/><use href="#stem" transform="rotate(-60)"/>
+    </g>
+    <path id="keys" d="M0 0H120" stroke="#806c56" stroke-width="5.6" stroke-dasharray="8 3" />
+    <path id="caps" d="M0 0H120" stroke="#fffae9" stroke-width="3.8" stroke-dasharray="8 3"/>
+  </defs>
+  <ellipse cx="198" cy="239" rx="157" ry="19" fill="#d3e6e9"/>
+  <ellipse cx="189" cy="234" rx="108" ry="12" fill="#b9cfd2"/>
+  <use href="#shine" x="85" y="71"/><use href="#shine" transform="translate(308 144) scale(.8)"/>
+  <use href="#shine" transform="translate(117 33) scale(.55)"/><use href="#shine" transform="translate(53 161) scale(.7)"/>
+  <use href="#snow" x="341" y="101"/><use href="#snow" x="59" y="113"/>
+  <use href="#snow" transform="translate(279 28) scale(.75)"/>
+  <g fill="#8bbecb"><circle cx="148" cy="20" r="2"/><circle cx="85" cy="139" r="2.8"/><circle cx="318" cy="62" r="3"/><circle cx="34" cy="90" r="2"/><circle cx="281" cy="164" r="2.5"/></g>
+  <!-- Cable and base -->
+  <g stroke="#283b3c" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M265 207C295 196 321 177 334 195S303 209 301 227" stroke-width="3.7"/>
+    <path d="M113 197L255 190L252 218L217 229L113 221Z" fill="#b5ac99"/>
+    <path d="M113 197L224 203L217 229L113 221Z" fill="#d6cbb6"/>
+    <!-- Cabinet -->
+    <path d="M110 64L154 55Q162 53 174 54L251 60Q263 61 264 73L270 197Q271 208 262 211L222 224Z" fill="#c6b99f"/>
+    <path d="M224 88L263 78L268 194L225 207Z" fill="#d7c9ae" stroke="none"/>
+    <path d="M231 183L233 205M237 181L239 203M243 179L245 201M249 177L251 199M255 175L257 197M261 173L263 195" stroke="#746f61" stroke-width="2.5"/>
+    <g transform="matrix(1 .06 .035 1 98 62)">
+      <rect x="0" y="0" width="125" height="155" rx="12" fill="url(#cream)"/>
+      <path d="M3 141V12Q3 3 12 3H114" stroke="#fffffa" stroke-width="3"/>
+      <rect x="11" y="15" width="103" height="88" rx="12" fill="#b6ae99" stroke="#918675" stroke-width="1.8"/>
+      <path d="M12 95Q14 102 23 102H103Q114 102 114 91V26L107 32L19 93Z" fill="#fffdf3" stroke="none"/>
+      <rect x="17" y="21" width="91" height="75" rx="11" fill="url(#screen)"/>
+      <path d="M23 63V34Q23 27 30 27H72Z" fill="#bee6d4" opacity=".1" stroke="none"/>
+      <path d="M41 47L54 58L41 69M64 69H81" stroke="#8ffad3" stroke-width="6"/>
+      <path d="M67 124H110" stroke="#82745f" stroke-width="8"/>
+      <path d="M67 124H110" stroke-width="4.5"/>
+      <circle cx="110" cy="134" r="1.7" fill="#8b806d" stroke="none"/>
+      <rect x="13" y="122" width="14" height="14" rx="3" fill="#087257" stroke-width="1.5"/>
+      <path d="M17 126L20 129L17 132M21 132H24" stroke="white" stroke-width="1.4"/>
+    </g>
+    <!-- Hat -->
+    <path d="M140 57Q180 -2 235 14Q270 21 292 88L271 98L242 60L239 92Z" fill="url(#velvet)"/>
+    <path d="M242 60Q239 46 246 39Q229 44 227 65L237 77Z" fill="#c83234" stroke="none"/>
+    <path d="M242 60Q237 46 246 39"/>
+    <path d="M173 36Q193 20 213 20" stroke="#ff9381" stroke-width="5"/>
+    <path d="M131 55Q133 43 148 45Q155 41 163 45Q211 49 240 75Q254 76 251 91Q247 105 232 101Q214 92 197 84Q163 73 143 73Q125 72 131 55Z" fill="#fffdf7"/>
+    <path d="M134 62Q138 67 149 66Q194 69 235 95Q243 97 247 91" stroke="#d7e3de" stroke-width="5"/>
+    <path d="M273 85Q280 76 290 80Q300 78 303 88Q312 94 305 105Q303 114 293 112Q284 119 277 110Q267 109 268 99Q263 90 273 85Z" fill="#fffdf9"/>
+    <path d="M273 99Q276 110 290 109" stroke="#d7e3de" stroke-width="4"/>
+    <!-- Parcel -->
+    <g transform="translate(43 193) rotate(-8)">
+      <path d="M6 4Q-4 -12 7 -15Q18 -18 25 0Q28 -21 42 -17Q56 -11 31 4Z" fill="#ffce55"/>
+      <path d="M9 -9L22 1M40 -10L28 1" stroke="#cb7e1d" stroke-width="2"/>
+      <rect x="0" y="0" width="54" height="46" rx="4" fill="#e64939"/>
+      <path d="M34 1V46M0 16H53" stroke="#b2312b" stroke-width="3"/>
+      <rect x="-3" y="0" width="60" height="13" rx="3" fill="#ff6a54"/>
+      <path d="M18 0H30V46H18Z" fill="#ffcf55" stroke-width="2"/>
+    </g>
+    <!-- Keyboard -->
+    <path d="M106 229L261 232L260 243L234 261L90 251L90 242Z" fill="#b8aa94"/>
+    <path d="M91 240L115 222Q117 220 121 220L258 229Q263 229 259 234L234 252L92 244Q87 244 91 240Z" fill="#f3e7d0"/>
+    <g transform="matrix(1 .066 -1.32 1 123 225)" stroke-linecap="butt">
+      <use href="#keys"/><use href="#caps" y="-1"/>
+      <use href="#keys" y="6"/><use href="#caps" y="5"/>
+      <use href="#keys" y="12"/><use href="#caps" y="11"/>
+      <path d="M32 12H84" stroke="#806c56" stroke-width="5.6"/>
+      <path d="M33 11H83" stroke="#fff9e9" stroke-width="3.8"/>
+    </g>
+    <path d="M276 235L291 220Q299 214 311 221Q320 229 310 238L303 245Q296 250 280 245Q272 242 276 235Z" fill="#d2c4ac"/>
+    <path d="M277 234L291 220Q299 214 311 221L295 241Q274 240 277 234Z" fill="#fff5df" stroke-width="2"/>
+    <path d="M285 226L305 229" stroke-width="2"/>
+  </g>
+</svg>
