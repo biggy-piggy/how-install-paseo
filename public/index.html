@@ -32,13 +32,13 @@
           <nav aria-label="Шаги установки">
             <a href="#s1">Открыть Терминал</a>
             <a href="#s2">Поставить инструменты Apple</a>
-            <a href="#s3">Установить Homebrew</a>
-            <a href="#s4">Настроить brew</a>
-            <a href="#s5">Установить Paseo и Codex</a>
+            <a href="#s3">Скачать и установить Paseo</a>
+            <a href="#s4">Установить Codex CLI</a>
+            <a href="#s5">Проверить Codex и создать папку</a>
             <a href="#s6">Войти в ChatGPT</a>
-            <a href="#s7">Создать проект</a>
+            <a href="#s7">Открыть проект в Paseo</a>
             <a href="#s8">Написать первое сообщение</a>
-            <a href="#node">Дополнительно · nvm и Node.js</a>
+            <a href="#node">Homebrew, nvm и Node.js</a>
           </nav>
         </details>
       </div>
@@ -64,17 +64,16 @@
         <div>
           <h2>Перед началом</h2>
           <p>
-            Понадобятся Mac с чипом Apple и macOS 15 или новее, Wi-Fi, пароль от
-            Мака и аккаунт ChatGPT с доступом к Codex.
+            Подключись к Wi-Fi. Приготовь пароль от Мака и аккаунт ChatGPT с
+            доступом к Codex.
           </p>
           <details class="requirements">
             <summary>Подойдёт ли мой Mac?</summary>
             <p>
-              Нажми на яблоко в левом верхнем углу экрана и выбери
-              <strong>«Об этом Mac»</strong>. Гайд рассчитан на macOS 15 или
-              новее и чип Apple, например <strong>Apple M4</strong>. Цифра у
-              тебя может быть другой. Для Intel команды настройки Homebrew
-              отличаются.
+              В меню с яблоком в левом верхнем углу выбери
+              <strong>«Об этом Mac»</strong>. Для Paseo нужна macOS 13 или
+              новее. Даже если у тебя самый первый чип Apple M1, ссылка на шаге
+              3 подойдёт.
             </p>
           </details>
         </div>
@@ -96,8 +95,8 @@
         </div>
         <p>
           Откроется окно с текстом. Внизу увидишь что-то вроде
-          <code>katusha@MacBook-Air ~ %</code>. Имя я мог и не угадать, конечно 😄 После
-          процента мигает курсор. Сюда будем вставлять команды.
+          <code>katusha@MacBook-Air ~ %</code>. Имя я мог и не угадать, конечно
+          😄 После процента мигает курсор. Сюда будем вставлять команды.
         </p>
         <p>
           <strong>Как выполнить команду?</strong> Нажимаешь «Скопировать» рядом
@@ -142,116 +141,194 @@
           <pre>xcode-select -p</pre>
         </div>
         <p>
-          Увидела <code>/Library/Developer/CommandLineTools</code> — идём дальше.
+          Увидела <code>/Library/Developer/CommandLineTools</code> — идём
+          дальше.
         </p>
       </section>
       <section id="s3">
-        <h2><span class="step">03</span>Ставишь Homebrew</h2>
-        <p>Это то самое «пиво». Через него мы установим сразу две программы.</p>
+        <h2><span class="step">03</span>Ставишь Paseo из GitHub</h2>
         <p>
-          Открываешь
-          <a href="https://brew.sh/" target="_blank" rel="noopener">brew.sh</a>.
-          Под <strong>Install Homebrew</strong> справа от длинной команды есть
-          кнопка копирования. Нажми её. Можно скопировать и отсюда, команда та
-          же.
-        </p>
-        <div class="snippet">
-          <div class="bar">
-            <span>Терминал</span><button type="button">Скопировать</button>
-          </div>
-          <pre>
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
-        </div>
-        <p>Вставляешь в Терминал, нажимаешь <kbd>Enter</kbd>.</p>
-        <p class="tip">
-          <strong>Появилось <code>Password:</code>?</strong> Проверь раскладку и
-          набери пароль от Мака. На экране вообще ничего не появится. Даже
-          звёздочек. Курсор тоже не сдвинется. Просто допечатай пароль и нажми
-          <kbd>Enter</kbd>. Если видишь <code>Sorry, try again</code>, введи его
-          ещё раз.
+          Нажми на яблоко в левом верхнем углу экрана →
+          <strong>Об этом Mac</strong>. Если в строке «Чип» написано
+          <strong>Apple M1</strong>, <strong>M2</strong>,
+          <strong>M3</strong> или любая другая <strong>M</strong> с цифрой,
+          смело жми на ссылку ниже. Для всех этих Маков файл один.
         </p>
         <p>
-          Когда увидишь просьбу нажать <strong>RETURN</strong> для продолжения,
-          просто нажми <kbd>Enter</kbd> ещё раз. Дальше жди, пока появятся
-          <code>Installation successful!</code> и <code>Next steps</code>.
+          <a
+            class="download"
+            href="https://github.com/getpaseo/paseo/releases/download/v0.21.5/Paseo-0.21.5-arm64.dmg"
+            target="_blank"
+            rel="noopener"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            >Скачать Paseo для Mac с чипом M</a
+          >
         </p>
+        <p>
+          Это <strong>Paseo 0.21.5</strong> для Apple Silicon. Если ссылка не
+          сработала, открой
+          <a
+            href="https://github.com/getpaseo/paseo/releases/latest"
+            target="_blank"
+            rel="noopener"
+            >последний релиз на GitHub</a
+          >, разверни <strong>Assets</strong> и найди файл, который
+          заканчивается ровно на <code>-arm64.dmg</code>. Если у тебя всё-таки
+          Intel, выбирай <code>-x64.dmg</code>.
+        </p>
+        <ol>
+          <li>
+            Если браузер спросит, разрешить ли загрузку, нажми
+            <strong>Разрешить</strong>. Дождись, пока файл скачается.
+          </li>
+          <li>
+            Открой <strong>Finder</strong> (сине-белая мордочка внизу экрана) →
+            <strong>Загрузки</strong>. Дважды кликни по скачанному файлу
+            <strong>Paseo</strong> с расширением <strong>.dmg</strong>.
+          </li>
+          <li>
+            Откроется окошко. Зажми значок <strong>Paseo</strong>, перетащи его
+            на папку <strong>Applications</strong> («Программы») и отпусти.
+          </li>
+          <li>
+            Дождись конца копирования и закрой окошко. В Finder открой
+            «Программы». Увидела там Paseo? Отлично. Пока не запускай его,
+            сначала подключим Codex.
+          </li>
+        </ol>
       </section>
       <section id="s4">
-        <h2><span class="step">04</span>Настраиваешь brew</h2>
+        <h2><span class="step">04</span>Ставишь Codex CLI</h2>
         <p>
-          Под <strong>Next steps</strong> установщик подсказывает, как
-          подключить Homebrew. На новом Маке с чипом Apple достаточно выполнить
-          две команды ниже. Если уже выполнила команды из подсказки Терминала, сразу
-          переходи к проверке.
+          Возвращайся в Терминал. Скопируй команду целиком, вставь и нажми
+          <kbd>Enter</kbd>. Это установщик со вкладки
+          <strong>macOS/Linux</strong> в
+          <a
+            href="https://learn.chatgpt.com/docs/codex/cli?surface=cli"
+            target="_blank"
+            rel="noopener"
+            >официальной инструкции OpenAI</a
+          >.
         </p>
-        <p>Сначала сохрани настройку для новых окон Терминала.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre>
+        </div>
+        <p>
+          Дождись надписи <code>installed successfully</code>. Если появится
+          вопрос <code>Start Codex now? [y/N]</code>, просто нажми
+          <kbd>Enter</kbd>. Запустим Codex чуть позже, из папки проекта.
+          Отдельного значка в «Программах» у Codex CLI не будет.
+        </p>
+        <div class="tip">
+          <strong>На будущее · Как обновить Codex CLI</strong>
+          <p>
+            Проверка обновлений уже включена. Когда запускаешь
+            <code>codex</code> в Терминале, он может предложить новую версию.
+            Если увидела <strong>Update now</strong>, выбери этот пункт
+            стрелками и нажми <kbd>Enter</kbd>. Если работаешь только в Paseo,
+            то можешь и не увидеть эту подсказку. Чтобы обновить Codex CLI
+            вручную, закончи работу и ещё раз выполни команду выше. После
+            обновления перезапусти Paseo и открой новый чат.
+          </p>
+        </div>
+      </section>
+      <section id="s5">
+        <h2><span class="step">05</span>Проверяешь Codex и готовишь папку</h2>
+        <p>
+          В Терминале нажми <kbd>⌘ N</kbd>. Откроется новое окно. Это важно,
+          потому что старое окно может ещё не знать, куда установился Codex. В
+          новом окне выполни команду.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>codex --version</pre>
+        </div>
+        <p>
+          Увидела <code>codex-cli</code> и цифры? Всё на месте, переходи к
+          созданию папки.
+        </p>
+        <details class="path-help">
+          <summary>Если появилась ошибка «command not found: codex»</summary>
+          <p>Проверим, есть ли Codex там, куда его обычно ставит установщик.</p>
+          <div class="snippet">
+            <div class="bar">
+              <span>Терминал</span><button type="button">Скопировать</button>
+            </div>
+            <pre>"$HOME/.local/bin/codex" --version</pre>
+          </div>
+          <p>
+            Если появилось <code>No such file or directory</code>, вернись к
+            шагу 4. Если увидела номер версии, значит, Codex установлен. Чтобы
+            Терминал и Paseo могли его найти, один раз выполни команду ниже.
+          </p>
+          <div class="snippet">
+            <div class="bar">
+              <span>Терминал</span><button type="button">Скопировать</button>
+            </div>
+            <pre>
+printf '\n%s\n' 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zprofile</pre>
+          </div>
+          <p>
+            Открой новое окно через <kbd>⌘ N</kbd> и ещё раз выполни
+            <code>codex --version</code>. Продолжай, когда появится номер
+            версии.
+          </p>
+        </details>
+        <p>
+          Теперь сделаем пустую папку для первого чата. Команда создаст её в
+          твоей домашней папке и сразу откроет в Терминале.
+        </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
           </div>
           <pre>
-echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
-        </div>
-        <p>Теперь включи её в этом окне.</p>
-        <div class="snippet">
-          <div class="bar">
-            <span>Терминал</span><button type="button">Скопировать</button>
-          </div>
-          <pre>eval "$(/opt/homebrew/bin/brew shellenv zsh)"</pre>
+mkdir -p "$HOME/paseo-test" &amp;&amp; cd "$HOME/paseo-test"</pre>
         </div>
         <p>
-          Обе команды могут ничего не написать. Так и задумано.
-          <strong>Перезагружать Мак не нужно.</strong> Проверь, что всё
-          получилось.
+          Если перед знаком <code>%</code> появилось <code>paseo-test</code>, ты
+          в нужной папке. Оставь это окно открытым.
         </p>
-        <div class="snippet">
-          <div class="bar">
-            <span>Терминал</span><button type="button">Скопировать</button>
-          </div>
-          <pre>brew --version</pre>
-        </div>
-        <p>
-          Если видишь <code>Homebrew</code> и цифры, всё готово. Если видишь
-          <code>command not found: brew</code>, открой новое окно Терминала
-          через <kbd>⌘ N</kbd> и проверь ещё раз. Если не помогло, вернись к
-          подсказкам <strong>Next steps</strong> в первом окне.
-        </p>
-      </section>
-      <section id="s5">
-        <h2><span class="step">05</span>Ставишь Paseo и Codex</h2>
-        <p>Одна команда установит обе программы.</p>
-        <div class="snippet">
-          <div class="bar">
-            <span>Терминал</span><button type="button">Скопировать</button>
-          </div>
-          <pre>brew install --cask paseo codex</pre>
-        </div>
-        <p>
-          Дождись сообщения об успешной установке каждой программы и возвращения
-          <code>%</code>. Значок Paseo появится в «Программах». Отдельного
-          значка Codex можешь не искать, мы поставили версию для Терминала.
-        </p>
-        <p>Пока не открывай Paseo. Сначала войдём в аккаунт.</p>
       </section>
       <section id="s6">
         <h2><span class="step">06</span>Входишь в ChatGPT</h2>
-        <p>В том же Терминале выполни команду.</p>
+        <p>В том же окне Терминала выполни команду.</p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
           </div>
-          <pre>codex login</pre>
+          <pre>codex</pre>
         </div>
-        <p>
-          Откроется браузер. Войди в свой аккаунт ChatGPT и подтверди вход в
-          Codex. Если браузер сам не открылся, скопируй ссылку, которую выдал
-          Терминал, вставь в адресную строку Safari и нажми <kbd>Enter</kbd>.
-          Ссылку никому не пересылай.
-        </p>
-        <p>
-          Когда браузер сообщит, что вход выполнен, вернись в Терминал. Дождись
-          <code>%</code> и проверь вход.
-        </p>
+        <ol>
+          <li>
+            Выбери <strong>Sign in with ChatGPT</strong> стрелками на клавиатуре
+            и нажми <kbd>Enter</kbd>.
+          </li>
+          <li>
+            Откроется браузер. Войди в свой аккаунт ChatGPT и подтверди вход в
+            Codex. Если браузер сам не открылся, скопируй ссылку из Терминала,
+            вставь в адресную строку Safari и нажми <kbd>Enter</kbd>. Ссылку
+            никому не пересылай.
+          </li>
+          <li>
+            Вернись в Терминал. Если увидишь
+            <strong>Press Enter to continue</strong>, нажми <kbd>Enter</kbd>.
+            Если Codex спросит, доверяешь ли ты папке, проверь, что это твоя
+            <code>paseo-test</code>, и подтверди.
+          </li>
+          <li>
+            Когда появится поле для сообщения, напиши в нём <code>/exit</code> и
+            нажми <kbd>Enter</kbd>. Codex закроется, а вход в аккаунт
+            сохранится.
+          </li>
+        </ol>
+        <p>Снова видишь <code>%</code>? Проверь, что вход выполнен.</p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
@@ -259,15 +336,13 @@ echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
           <pre>codex login status</pre>
         </div>
         <p>
-          Видишь <code>Logged in</code> и упоминание ChatGPT — отлично. Если
-          написано <code>Not logged in</code>, повтори
-          <code>codex login</code> и пройди вход до конца.
+          Если видишь <code>Logged in</code> и упоминание ChatGPT, можно
+          открывать Paseo. Если написано <code>Not logged in</code>, ещё раз
+          выполни <code>codex</code> и пройди вход до конца.
         </p>
       </section>
       <section id="s7">
-        <h2>
-          <span class="step">07</span>Открываешь Paseo и создаёшь первый проект
-        </h2>
+        <h2><span class="step">07</span>Открываешь свой проект в Paseo</h2>
         <p>
           Снова нажимаешь <kbd>⌘ пробел</kbd>, пишешь <strong>Paseo</strong> и
           жмёшь <kbd>Enter</kbd>. Если Мак спросит, точно ли открыть загруженное
@@ -286,13 +361,16 @@ echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
           </li>
           <li>
             На экране <strong>Add your projects</strong> нажми
-            <strong>Add project → New folder</strong>. Если уже видишь главное
+            <strong>Add project → Existing</strong>. Если уже видишь главное
             окно, ищи <strong>Add project</strong> слева.
           </li>
           <li>
-            Впиши имя папки <code>paseo-test</code>. Место можно оставить как
-            есть. Нажми <strong>Create project</strong>. Для пробы хватит пустой
-            папки, подключать GitHub не нужно.
+            В поле <strong>Search folders or enter a path</strong> вставь
+            <code>~/paseo-test</code>. Выбери папку
+            <strong>paseo-test</strong> и нажми <strong>Open project</strong>.
+            Если открылось обычное окно Finder, нажми <kbd>⌘ Shift H</kbd>,
+            чтобы перейти в домашнюю папку, выбери <strong>paseo-test</strong> и
+            нажми <strong>Открыть</strong>.
           </li>
           <li>
             Если остались экраны про агентов и телефон, их можно пройти через
@@ -308,8 +386,7 @@ echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
           и нажми
           <strong
             >Settings → имя твоего Мака → Providers → Codex → Refresh</strong
-          >. Если команда не найдена, сначала проверь, закончилась ли установка
-          на шаге 5.
+          >. Если команда не найдена, вернись к шагам 4 и 5.
         </p>
       </section>
       <section id="s8">
@@ -346,14 +423,88 @@ echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
         </p>
       </section>
       <details id="node">
-        <summary>Дополнительно · nvm и Node.js</summary>
+        <summary>Дополнительно · Homebrew, nvm и Node.js</summary>
         <p>
           Если тебе нужен только Paseo с Codex, на этом можно закончить. Если
           собираешься запускать проекты, в которых просят выполнить
           <code>npm install</code> или <code>npm run dev</code>, поставь ещё
           Node.js. Через nvm потом можно будет менять его версию.
         </p>
-        <p>Открой Терминал и установи nvm через Homebrew.</p>
+        <h3>Ставишь Homebrew 🍺</h3>
+        <p>
+          Это то самое «пиво». Через него мы установим nvm. Эти команды
+          рассчитаны на Мак с чипом Apple и macOS 15 или новее. Если Homebrew
+          уже установлен и команда <code>brew --version</code> показывает
+          версию, переходи к установке nvm.
+        </p>
+        <p>
+          Открываешь
+          <a href="https://brew.sh/" target="_blank" rel="noopener">brew.sh</a>.
+          Под <strong>Install Homebrew</strong> справа от длинной команды есть
+          кнопка копирования. Нажми её. Можно скопировать и отсюда, команда та
+          же.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
+        </div>
+        <p>Вставляешь в Терминал, нажимаешь <kbd>Enter</kbd>.</p>
+        <p class="tip">
+          <strong>Появилось <code>Password:</code>?</strong> Проверь раскладку и
+          набери пароль от Мака. На экране вообще ничего не появится. Даже
+          звёздочек. Курсор тоже не сдвинется. Просто допечатай пароль и нажми
+          <kbd>Enter</kbd>. Если видишь <code>Sorry, try again</code>, введи его
+          ещё раз.
+        </p>
+        <p>
+          Когда увидишь просьбу нажать <strong>RETURN</strong> для продолжения,
+          просто нажми <kbd>Enter</kbd> ещё раз. Дальше жди, пока появятся
+          <code>Installation successful!</code> и <code>Next steps</code>.
+        </p>
+        <h3>Подключаешь Homebrew к Терминалу</h3>
+        <p>
+          Под <strong>Next steps</strong> установщик подсказывает, как
+          подключить Homebrew. На новом Маке с чипом Apple достаточно выполнить
+          две команды ниже. Если уже выполнила команды из подсказки Терминала,
+          сразу переходи к проверке.
+        </p>
+        <p>Сначала сохрани настройку для новых окон Терминала.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>
+echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' &gt;&gt; ~/.zprofile</pre>
+        </div>
+        <p>Теперь включи её в этом окне.</p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>eval "$(/opt/homebrew/bin/brew shellenv zsh)"</pre>
+        </div>
+        <p>
+          Обе команды могут ничего не написать. Так и задумано.
+          <strong>Перезагружать Мак не нужно.</strong> Проверь, что всё
+          получилось.
+        </p>
+        <div class="snippet">
+          <div class="bar">
+            <span>Терминал</span><button type="button">Скопировать</button>
+          </div>
+          <pre>brew --version</pre>
+        </div>
+        <p>
+          Если видишь <code>Homebrew</code> и цифры, всё готово. Если видишь
+          <code>command not found: brew</code>, открой новое окно Терминала
+          через <kbd>⌘ N</kbd> и проверь ещё раз. Если не помогло, вернись к
+          подсказкам <strong>Next steps</strong> в первом окне.
+        </p>
+        <h3>Ставишь nvm и Node.js</h3>
+        <p>Установи nvm через Homebrew.</p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
@@ -426,15 +577,18 @@ printf '%s\n' 'export NVM_DIR="$HOME/.nvm"' 'source "$HOMEBREW_PREFIX/opt/nvm/nv
           ·
           <a href="https://brew.sh/" target="_blank" rel="noopener">Homebrew</a>
           ·
-          <a href="https://paseo.sh/download" target="_blank" rel="noopener"
-            >Paseo Desktop</a
+          <a
+            href="https://github.com/getpaseo/paseo/releases/latest"
+            target="_blank"
+            rel="noopener"
+            >Paseo на GitHub</a
           >
           ·
           <a
-            href="https://formulae.brew.sh/cask/codex"
+            href="https://learn.chatgpt.com/docs/codex/cli?surface=cli"
             target="_blank"
             rel="noopener"
-            >Codex через Homebrew</a
+            >Установка и обновление Codex CLI</a
           >
           ·
           <a
