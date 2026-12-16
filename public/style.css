@@ -339,6 +339,10 @@ code {
   background: #0c80f0;
   margin-left: -11px;
 }
+.spotlight img {
+  margin-left: auto;
+  border-radius: 7px;
+}
 .spotlight i {
   margin-left: auto;
   border: 2px solid #aeb8bf;
