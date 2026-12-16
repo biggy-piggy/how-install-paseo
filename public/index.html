@@ -658,16 +658,6 @@ done</pre>
           <pre>nvm alias default "$(nvm current)"</pre>
         </div>
         <p>
-          Версия npm в комплекте с Node.js может быть постарше. Обнови её до
-          последней стабильной. Вводить <code>sudo</code> не нужно.
-        </p>
-        <div class="snippet">
-          <div class="bar">
-            <span>Терминал</span><button type="button">Скопировать</button>
-          </div>
-          <pre>npm install -g npm@latest</pre>
-        </div>
-        <p>
           Проверь, что Мак находит обе программы при запуске новой оболочки, как
           это делает Paseo. Скопируй строку целиком.
         </p>
@@ -681,9 +671,9 @@ done</pre>
         <p>
           Сначала увидишь два пути с <code>.nvm/versions/node/</code> внутри.
           Один заканчивается на <code>/bin/node</code>, второй на
-          <code>/bin/npm</code>. Ниже появятся два номера версий. На 16 декабря
-          2026 года это <strong>Node.js v26.15.0 LTS</strong> и
-          <strong>npm 12.2.3</strong>. Если у тебя цифры новее, всё отлично.
+          <code>/bin/npm</code>. Ниже появятся номера версий Node.js и npm.
+          Оставь это окно открытым, чтобы на следующем шаге сравнить результаты
+          с тем, что покажет Paseo.
         </p>
         <p>
           Если видишь другие пути или команда ничего не вывела, открой новое
@@ -821,13 +811,6 @@ command -v node &amp;&amp; command -v npm &amp;&amp; node --version &amp;&amp; n
             target="_blank"
             rel="noopener"
             >Node.js LTS</a
-          >
-          ·
-          <a
-            href="https://github.com/npm/cli/releases/latest"
-            target="_blank"
-            rel="noopener"
-            >Стабильная версия npm</a
           >
           ·
           <a
