@@ -517,6 +517,7 @@ footer p {
 footer a {
   color: inherit;
 }
+.garland,
 .mini {
   display: none;
 }
@@ -645,7 +646,58 @@ footer a {
 }
 @media (max-width: 967px) {
   :root {
-    scroll-padding-bottom: 85px;
+    scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+  .winter {
+    z-index: 1;
+  }
+  main > :is(.hero, aside, section, footer) {
+    position: relative;
+    margin-top: 68px;
+    scroll-margin-top: 54px;
+  }
+  main > .hero {
+    margin-top: 60px;
+  }
+  main > aside {
+    margin-top: 54px;
+    padding-top: 24px;
+  }
+  main > footer {
+    padding-bottom: calc(136px + env(safe-area-inset-bottom));
+  }
+  .garland {
+    position: absolute;
+    display: block;
+    inset: -54px 0 auto;
+    height: 72px;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .garland canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .garland button {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 56px;
+    height: 52px;
+    background: transparent;
+    border-radius: 12px;
+    outline-offset: -2px;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .player.has-fallen::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 52px;
+    background: linear-gradient(#eef5f8, #fff);
+    border-top: 1px solid var(--edge);
   }
   .player {
     left: 0;

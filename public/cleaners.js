@@ -90,8 +90,7 @@ export function swipe(event, visible, time) {
 export function drawFallen(ctx, time, width, height, margin, scale) {
   // Reserve space for the speaker. Each new arrival takes a spot on its own side.
   for (const actor of fallen) {
-    const { side, slot, hit, turn, phase } = actor;
-    const age = time - hit;
+    const { side, slot } = actor;
     const besideSpeaker = side && margin >= 90 + 57 * scale;
     const inset = besideSpeaker ? 80 : 5;
     const space = margin - inset - 5;
@@ -107,30 +106,36 @@ export function drawFallen(ctx, time, width, height, margin, scale) {
     const gap = Math.min(25 * scale, (height * 0.24) / rows);
     const endY = floor - 11 * scale - row * gap;
 
-    // Initial upward impulse, gravity, then a short damped bounce.
-    const distance = Math.max(0, endY - actor.y);
-    const duration = (110 + Math.sqrt(110 ** 2 + 2 * 1900 * distance)) / 1900;
-    const progress = Math.min(1, age / duration);
-    const after = Math.max(0, age - duration);
-    const bounce = Math.abs(Math.sin(after * 14)) * Math.exp(-after * 7) * 24;
-    const x = actor.x + (endX - actor.x) * progress;
-    const y =
-      actor.y +
-      (endY - actor.y) * progress -
-      950 * duration ** 2 * progress * (1 - progress) -
-      bounce;
-    const wiggle = Math.sin(age * 10 + phase);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    if (after > 0) {
-      ctx.beginPath();
-      ctx.ellipse(0, 11, 28, 2.4, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "#294e6426";
-      ctx.fill();
-    }
-    ctx.rotate(turn * ((Math.PI / 2) * progress + (after ? wiggle * 0.11 : 0)));
-    drawSanta(ctx, 0, 22, -turn, age * 14 + phase, !side, true);
-    ctx.restore();
+    drawTumble(ctx, actor, time, endX, endY, scale);
   }
+}
+
+export function drawTumble(ctx, actor, time, endX, endY, scale) {
+  const { side, turn, phase } = actor;
+  const age = time - actor.hit;
+  // Initial upward impulse, gravity, then a short damped bounce.
+  const distance = Math.max(0, endY - actor.y);
+  const duration = (110 + Math.sqrt(110 ** 2 + 2 * 1900 * distance)) / 1900;
+  const progress = Math.min(1, age / duration);
+  const after = Math.max(0, age - duration);
+  const bounce = Math.abs(Math.sin(after * 14)) * Math.exp(-after * 7) * 24;
+  const x = actor.x + (endX - actor.x) * progress;
+  const y =
+    actor.y +
+    (endY - actor.y) * progress -
+    950 * duration ** 2 * progress * (1 - progress) -
+    bounce;
+  const wiggle = Math.sin(age * 10 + phase);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  if (after > 0) {
+    ctx.beginPath();
+    ctx.ellipse(0, 11, 28, 2.4, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#294e6426";
+    ctx.fill();
+  }
+  ctx.rotate(turn * ((Math.PI / 2) * progress + (after ? wiggle * 0.11 : 0)));
+  drawSanta(ctx, 0, 22, -turn, age * 14 + phase, !side, true);
+  ctx.restore();
 }

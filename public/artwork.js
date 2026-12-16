@@ -187,3 +187,23 @@ export function drawGarland(ctx, left, top, width, seed, time) {
     ellipse(ctx, x - 1, y - 1, 1, 1, "#fff6db");
   }
 }
+
+export function drawSnowLedge(ctx, length, seed, time) {
+  drawGarland(ctx, 0, 0, length, seed, time);
+  // A low drift above each string of lights.
+  ctx.beginPath();
+  ctx.moveTo(10, 0);
+  for (let i = 10; i < length - 10; i += 2) {
+    const edge = Math.min(1, (i - 10) / 14, (length - 10 - i) / 14);
+    ctx.lineTo(
+      i,
+      -edge * (4 + 1.6 * Math.sin(seed + i / 13) + 1.2 * Math.cos(i / 7)),
+    );
+  }
+  ctx.lineTo(length - 10, 0);
+  ctx.fillStyle = "#fff";
+  ctx.strokeStyle = "#bdd3df";
+  ctx.lineWidth = 0.8;
+  ctx.fill();
+  ctx.stroke();
+}

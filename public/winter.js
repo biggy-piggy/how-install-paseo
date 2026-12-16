@@ -5,7 +5,8 @@ import {
   swipe,
   resetPointer,
 } from "./cleaners.js";
-import { drawGarland, drawSanta } from "./artwork.js";
+import { drawGarland, drawSanta, drawSnowLedge } from "./artwork.js";
+import { createGarlands } from "./garlands.js";
 
 const canvas = document.querySelector(".winter");
 const ctx = canvas.getContext("2d");
@@ -17,6 +18,8 @@ drawSanta(mini, 102, 49, -1, 0, true);
 
 const page = document.querySelector("main");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const mobile = matchMedia("(max-width: 967px)");
+let garlands;
 let width, height, margin, flakes;
 let ledges = [],
   visible = [];
@@ -28,6 +31,10 @@ let frame,
 function layout() {
   width = document.documentElement.clientWidth;
   height = innerHeight;
+  if (mobile.matches) {
+    garlands ??= createGarlands(page, refresh);
+    garlands.resize(width);
+  }
   margin = page.getBoundingClientRect().left;
   const scale = Math.min(
     devicePixelRatio,
@@ -52,7 +59,7 @@ function layout() {
 function layoutLedges() {
   const previous = ledges;
   ledges = [];
-  if (margin >= 84 && height > 360) {
+  if (!mobile.matches && margin >= 84 && height > 360) {
     const span = Math.min(margin - 24, 230);
     const scale = Math.min(1.45, span / 142);
     const bottom = document.body.scrollHeight - 80;
@@ -82,23 +89,7 @@ function drawLedge(ledge) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
-  drawGarland(ctx, 0, 0, length, seed, time);
-  // A low drift above each string of lights.
-  ctx.beginPath();
-  ctx.moveTo(10, 0);
-  for (let i = 10; i < length - 10; i += 2) {
-    const edge = Math.min(1, (i - 10) / 14, (length - 10 - i) / 14);
-    ctx.lineTo(
-      i,
-      -edge * (4 + 1.6 * Math.sin(seed + i / 13) + 1.2 * Math.cos(i / 7)),
-    );
-  }
-  ctx.lineTo(length - 10, 0);
-  ctx.fillStyle = "#fff";
-  ctx.strokeStyle = "#bdd3df";
-  ctx.lineWidth = 0.8;
-  ctx.fill();
-  ctx.stroke();
+  drawSnowLedge(ctx, length, seed, time);
   if (!motion.matches && ledge.walker) drawWalker(ctx, ledge, time);
   ctx.restore();
 }
@@ -126,6 +117,12 @@ function paint(now) {
   ctx.lineWidth = 0.65;
   ctx.fill();
   ctx.stroke();
+  if (mobile.matches && garlands) {
+    scrolled = false;
+    const active = garlands.paint(ctx, time, width, height, motion.matches);
+    if (active && !motion.matches) frame = requestAnimationFrame(paint);
+    return;
+  }
   if (scrolled) {
     const offset = window.scrollY;
     visible = ledges.filter((ledge) => {
@@ -152,6 +149,7 @@ function refresh() {
 window.addEventListener(
   "scroll",
   () => {
+    if (mobile.matches) return;
     resetPointer();
     scrolled = true;
     if (!frame && ledges.length && !document.hidden)
@@ -162,7 +160,7 @@ window.addEventListener(
 window.addEventListener(
   "pointermove",
   (event) => {
-    if (!motion.matches && !scrolled && visible.length)
+    if (!mobile.matches && !motion.matches && !scrolled && visible.length)
       swipe(event, visible, time);
   },
   { passive: true },
