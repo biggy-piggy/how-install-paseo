@@ -15,6 +15,8 @@
   color: var(--ink);
   background: #eef5f8;
   scroll-padding-top: 94px;
+  --pile-height: 0px;
+  scroll-padding-bottom: var(--pile-height);
 }
 * {
   box-sizing: border-box;
@@ -30,7 +32,7 @@ pre {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: 1;
 }
 .wrap {
   width: min(var(--width), calc(100% - 48px));
@@ -502,7 +504,7 @@ li::marker {
   color: var(--green);
 }
 footer {
-  padding: 32px 10px 95px;
+  padding: 32px 10px max(95px, calc(24px + var(--pile-height)));
   font-size: 15px;
   color: var(--muted);
 }
@@ -517,7 +519,6 @@ footer p {
 footer a {
   color: inherit;
 }
-.garland,
 .mini {
   display: none;
 }
@@ -574,7 +575,7 @@ footer a {
   opacity: 1;
 }
 @media (hover: hover) {
-  .player:hover #track {
+  .player:has(.sound:hover) #track {
     opacity: 1;
   }
 }
@@ -644,60 +645,70 @@ footer a {
     display: none;
   }
 }
+main > :is(.hero, aside, section, footer) {
+  position: relative;
+  margin-top: 68px;
+  scroll-margin-top: 54px;
+}
+main > .hero {
+  margin-top: 60px;
+}
+main > aside {
+  margin-top: 54px;
+  padding-top: 24px;
+}
+.garland {
+  position: absolute;
+  display: block;
+  inset: -54px 0 auto;
+  height: 72px;
+  overflow: clip;
+  pointer-events: none;
+}
+.garland canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.garland button {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 56px;
+  height: 52px;
+  background: transparent;
+  border-radius: 12px;
+  outline-offset: -2px;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.player.has-fallen::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--pile-height);
+  background: linear-gradient(#eef5f8, #fff);
+  border-top: 1px solid var(--edge);
+  pointer-events: auto;
+}
+.player > * {
+  position: relative;
+  z-index: 1;
+}
 @media (max-width: 967px) {
   :root {
-    scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom));
-  }
-  .winter {
-    z-index: 1;
-  }
-  main > :is(.hero, aside, section, footer) {
-    position: relative;
-    margin-top: 68px;
-    scroll-margin-top: 54px;
-  }
-  main > .hero {
-    margin-top: 60px;
-  }
-  main > aside {
-    margin-top: 54px;
-    padding-top: 24px;
+    scroll-padding-bottom: calc(
+      68px + var(--pile-height) + env(safe-area-inset-bottom)
+    );
   }
   main > footer {
-    padding-bottom: calc(136px + env(safe-area-inset-bottom));
-  }
-  .garland {
-    position: absolute;
-    display: block;
-    inset: -54px 0 auto;
-    height: 72px;
-    overflow: clip;
-    pointer-events: none;
-  }
-  .garland canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .garland button {
-    position: absolute;
-    top: 2px;
-    left: 0;
-    width: 56px;
-    height: 52px;
-    background: transparent;
-    border-radius: 12px;
-    outline-offset: -2px;
-    pointer-events: auto;
-    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(
+      84px + var(--pile-height) + env(safe-area-inset-bottom)
+    );
   }
   .player.has-fallen::before {
-    content: "";
     position: absolute;
-    inset: auto 0 100%;
-    height: 52px;
-    background: linear-gradient(#eef5f8, #fff);
-    border-top: 1px solid var(--edge);
+    bottom: 100%;
   }
   .player {
     left: 0;

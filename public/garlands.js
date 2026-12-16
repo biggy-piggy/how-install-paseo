@@ -1,5 +1,5 @@
 import { drawSanta, drawSnowLedge } from "./artwork.js";
-import { drawTumble } from "./cleaners.js";
+import { arrangePile, drawTumble } from "./cleaners.js";
 
 // Each string scrolls with its heading. Only a knocked-off Santa moves to the
 // fixed winter canvas, so the page can keep scrolling underneath him.
@@ -9,7 +9,7 @@ export function createGarlands(page, refresh) {
   const visible = new Set();
   const fallen = [];
   let time = 0;
-  let playerHeight = player.offsetHeight;
+  let span, playerHeight;
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -22,32 +22,35 @@ export function createGarlands(page, refresh) {
     { rootMargin: "100px 0px" },
   );
   new ResizeObserver(() => {
-    playerHeight = player.offsetHeight;
+    measurePile();
     refresh();
   }).observe(player);
 
-  // Keep the row above the player tidy even after rotating the phone.
-  function arrange(width) {
+  function measurePile() {
+    // At mobile widths the player is a full-width bar below the pile.
+    const bar = player.offsetWidth === document.documentElement.clientWidth;
+    playerHeight = bar ? player.offsetHeight : 0;
+    span = bar ? player.offsetWidth : page.clientWidth;
+    arrange();
+  }
+
+  function arrange() {
     if (!fallen.length) return;
-    const slots = Math.max(1, Math.floor(width / 55));
-    if (fallen.length > slots) fallen.splice(0, fallen.length - slots);
-    const free = Array.from({ length: slots }, (_, i) => (i + 0.5) / slots);
-    for (const actor of fallen) {
-      actor.target = free.reduce((a, b) =>
-        Math.abs(a - actor.target) <= Math.abs(b - actor.target) ? a : b,
-      );
-      free.splice(free.indexOf(actor.target), 1);
-    }
+    document.documentElement.style.setProperty(
+      "--pile-height",
+      arrangePile(fallen, span) + "px",
+    );
   }
 
   function knockOff(walker) {
-    const { button, side, turn, phase } = walker;
+    const { button, scraper, turn, phase } = walker;
+    if (button.hidden) return;
     const rect = button.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const width = document.documentElement.clientWidth;
-    fallen.push({ x, y, side, turn, phase, target: x / width, hit: time });
-    arrange(width);
+    const origin = 0.5 + (x - document.documentElement.clientWidth / 2) / span;
+    fallen.push({ x, y, scraper, turn, phase, origin, hit: time });
+    arrange();
     player.classList.add("has-fallen");
     button.hidden = true;
     setTimeout(
@@ -60,6 +63,48 @@ export function createGarlands(page, refresh) {
     refresh();
   }
 
+  // Test the whole stroke, even if a quick flick skips over a button.
+  let previous;
+  function resetPointer() {
+    previous = null;
+  }
+  window.addEventListener("scroll", resetPointer, { passive: true });
+  document.documentElement.addEventListener("pointerleave", resetPointer);
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      if (
+        event.pointerType !== "mouse" ||
+        event.target.closest("header, .player")
+      ) {
+        resetPointer();
+        return;
+      }
+      const { clientX: x, clientY: y, timeStamp: now } = event;
+      const from = previous && now - previous.now < 120 ? previous : { x, y };
+      previous = { x, y, now };
+      const dx = x - from.x;
+      const dy = y - from.y;
+      if (!dx && !dy && !event.movementX && !event.movementY) return;
+      for (const { ctx, walkers } of visible) {
+        const rect = ctx.canvas.getBoundingClientRect();
+        const cy = rect.top + 28;
+        if (cy < Math.min(from.y, y) - 22 || cy > Math.max(from.y, y) + 22)
+          continue;
+        for (const walker of walkers) {
+          if (walker.button.hidden) continue;
+          const cx = rect.left + walker.x;
+          const dot = (cx - from.x) * dx + (cy - from.y) * dy;
+          const t = Math.max(0, Math.min(1, dot / (dx * dx + dy * dy || 1)));
+          if (Math.hypot(cx - from.x - t * dx, cy - from.y - t * dy) < 22) {
+            knockOff(walker);
+          }
+        }
+      }
+    },
+    { passive: true },
+  );
+
   for (const heading of page.querySelectorAll("h1, h2")) {
     const host = heading.closest(".hero, aside, section, footer");
     const strip = document.createElement("div");
@@ -68,14 +113,16 @@ export function createGarlands(page, refresh) {
     canvas.setAttribute("aria-hidden", "true");
     strip.append(canvas);
     const seed = rows.size + 5;
-    const walkers = [0, 1].map((side) => {
+    const walkers = ["левого", "среднего", "правого"].map((position, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.setAttribute(
-        "aria-label",
-        side ? "Сбить правого деда" : "Сбить левого деда",
-      );
-      const walker = { button, side, phase: seed * 1.7 + side * 2.4 };
+      button.setAttribute("aria-label", `Сбить ${position} деда`);
+      const walker = {
+        button,
+        index,
+        scraper: index !== 1,
+        phase: seed * 1.7 + index * 2.4,
+      };
       // A native click leaves vertical swipes and pinch zoom to the browser.
       button.addEventListener("click", () => knockOff(walker));
       strip.append(button);
@@ -86,7 +133,7 @@ export function createGarlands(page, refresh) {
     observer.observe(strip);
   }
 
-  function resize(width) {
+  function resize() {
     const scale = Math.min(devicePixelRatio, 2);
     for (const [strip, row] of rows) {
       const length = strip.clientWidth;
@@ -97,21 +144,22 @@ export function createGarlands(page, refresh) {
       row.ctx.canvas.height = strip.clientHeight * scale;
       row.ctx.setTransform(scale, 0, 0, scale, 0, 0);
     }
-    arrange(width);
+    resetPointer();
+    measurePile();
   }
 
   function paint(ctx, now, width, height, reduced) {
     time = now;
     for (const row of visible) drawRow(row, reduced ? 0 : now);
-    const floor = height - playerHeight - 14;
+    const floor = height - playerHeight;
     for (const actor of fallen) {
+      if (reduced) actor.hit = Math.min(actor.hit, time - 2);
       drawTumble(
         ctx,
         actor,
-        reduced ? actor.hit + 2 : time,
-        actor.target * width,
-        floor,
-        1,
+        time,
+        width / 2 + actor.offset,
+        floor - actor.lift,
       );
     }
     return visible.size > 0 || fallen.length > 0;
@@ -126,17 +174,18 @@ function drawRow({ ctx, length, seed, walkers }, time) {
   drawSnowLedge(ctx, length, seed, time);
   // Leave the trees at one end and give each walker his own stretch of snow.
   const start = seed % 2 ? 64 : 10;
-  const lane = (length - 74) / 2;
+  const lane = (length - 74) / walkers.length;
   for (const walker of walkers) {
-    const { button, side, phase } = walker;
+    const { button, index, phase, scraper } = walker;
     if (button.hidden) continue;
-    const swing = time * (0.63 + side * 0.1) + phase;
+    const swing = time * (0.63 + index * 0.1) + phase;
     const x =
       start +
-      lane * (side + 0.5) +
+      lane * (index + 0.5) +
       Math.min(87, lane / 2 - 28) * Math.sin(swing);
+    walker.x = x;
     walker.turn = Math.cos(swing) < 0 ? -1 : 1;
-    drawSanta(ctx, x, -4, walker.turn, time * 8 + phase, !side);
+    drawSanta(ctx, x, -4, walker.turn, time * 8 + phase, scraper);
     button.style.transform = `translateX(${x - 28}px)`;
   }
   ctx.restore();

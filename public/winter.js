@@ -1,11 +1,4 @@
-import {
-  populate,
-  drawWalker,
-  drawFallen,
-  swipe,
-  resetPointer,
-} from "./cleaners.js";
-import { drawGarland, drawSanta, drawSnowLedge } from "./artwork.js";
+import { drawGarland, drawSanta } from "./artwork.js";
 import { createGarlands } from "./garlands.js";
 
 const canvas = document.querySelector(".winter");
@@ -18,12 +11,8 @@ drawSanta(mini, 102, 49, -1, 0, true);
 
 const page = document.querySelector("main");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const mobile = matchMedia("(max-width: 967px)");
-let garlands;
+const garlands = createGarlands(page, refresh);
 let width, height, margin, flakes;
-let ledges = [],
-  visible = [];
-let scrolled = false;
 let frame,
   lastTime = 0,
   time = 0;
@@ -31,10 +20,7 @@ let frame,
 function layout() {
   width = document.documentElement.clientWidth;
   height = innerHeight;
-  if (mobile.matches) {
-    garlands ??= createGarlands(page, refresh);
-    garlands.resize(width);
-  }
+  garlands.resize();
   margin = page.getBoundingClientRect().left;
   const scale = Math.min(
     devicePixelRatio,
@@ -52,51 +38,12 @@ function layout() {
     size: 0.8 + Math.random() * 2.4,
     phase: Math.random() * Math.PI * 2,
   }));
-  layoutLedges();
-}
-
-// Keep the zones in document space even when a section expands or collapses.
-function layoutLedges() {
-  const previous = ledges;
-  ledges = [];
-  if (!mobile.matches && margin >= 84 && height > 360) {
-    const span = Math.min(margin - 24, 230);
-    const scale = Math.min(1.45, span / 142);
-    const bottom = document.body.scrollHeight - 80;
-    for (let row = 0; 195 + row * 225 < bottom; row++) {
-      for (let side = 0; side < 2; side++) {
-        const index = row * 2 + side;
-        const center = side ? width - margin / 2 : margin / 2;
-        ledges.push({
-          x: center - span / 2,
-          top: 195 + row * 225 + side * 64,
-          scale,
-          length: span / scale,
-          seed: index + 4,
-          side,
-          row,
-          walker: previous[index]?.walker,
-          ready: previous[index]?.ready ?? 0,
-        });
-      }
-    }
-  }
   refresh();
-}
-
-function drawLedge(ledge) {
-  const { x, y, scale, length, seed } = ledge;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  drawSnowLedge(ctx, length, seed, time);
-  if (!motion.matches && ledge.walker) drawWalker(ctx, ledge, time);
-  ctx.restore();
 }
 
 function paint(now) {
   frame = 0;
-  if (!scrolled && lastTime && now - lastTime < 32) {
+  if (lastTime && now - lastTime < 32) {
     frame = requestAnimationFrame(paint);
     return;
   }
@@ -117,57 +64,18 @@ function paint(now) {
   ctx.lineWidth = 0.65;
   ctx.fill();
   ctx.stroke();
-  if (mobile.matches && garlands) {
-    scrolled = false;
-    const active = garlands.paint(ctx, time, width, height, motion.matches);
-    if (active && !motion.matches) frame = requestAnimationFrame(paint);
-    return;
-  }
-  if (scrolled) {
-    const offset = window.scrollY;
-    visible = ledges.filter((ledge) => {
-      ledge.y = ledge.top - offset;
-      return ledge.y >= -22 && ledge.y <= height + 80;
-    });
-    scrolled = false;
-  }
-  if (!motion.matches) populate(visible, time, height);
-  visible.forEach(drawLedge);
-  if (!motion.matches && ledges.length)
-    drawFallen(ctx, time, width, height, margin, ledges[0].scale);
-  if (!motion.matches && ledges.length) frame = requestAnimationFrame(paint);
+  const active = garlands.paint(ctx, time, width, height, motion.matches);
+  // Snow is still visible in the wide margins between heading strips.
+  if ((active || margin >= 84) && !motion.matches)
+    frame = requestAnimationFrame(paint);
 }
 
 function refresh() {
-  resetPointer();
-  scrolled = true;
   cancelAnimationFrame(frame);
-  frame = 0;
   lastTime = 0;
   if (!document.hidden) paint(performance.now());
 }
-window.addEventListener(
-  "scroll",
-  () => {
-    if (mobile.matches) return;
-    resetPointer();
-    scrolled = true;
-    if (!frame && ledges.length && !document.hidden)
-      frame = requestAnimationFrame(paint);
-  },
-  { passive: true },
-);
-window.addEventListener(
-  "pointermove",
-  (event) => {
-    if (!mobile.matches && !motion.matches && !scrolled && visible.length)
-      swipe(event, visible, time);
-  },
-  { passive: true },
-);
-document.documentElement.addEventListener("pointerleave", resetPointer);
 window.addEventListener("resize", layout);
-new ResizeObserver(layoutLedges).observe(page);
 motion.addEventListener("change", refresh);
 document.addEventListener("visibilitychange", refresh);
 layout();
