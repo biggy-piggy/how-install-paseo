@@ -53,17 +53,34 @@ function tree(ctx, x, y, scale) {
   ellipse(ctx, 5, -6, 1.6, 1.6, "#9fddff");
   ctx.restore();
 }
-export function drawSanta(ctx, x, y, direction, phase, scraper) {
-  const step = Math.sin(phase) * 3;
-  const swing = (1 + Math.sin(phase)) / 2;
+export function drawSanta(
+  ctx,
+  x,
+  y,
+  direction,
+  phase,
+  scraper,
+  fallen = false,
+) {
+  const step = Math.sin(phase);
+  const swing = (1 + step) / 2;
   ctx.save();
-  ctx.translate(x, y - Math.abs(step) * 0.35);
+  ctx.translate(x, fallen ? y : y - Math.abs(step));
   ctx.scale(direction, 1);
-  ellipse(ctx, 2, 0, 16, 1.5, "#234a6633");
-  roundedRect(ctx, "#314456", -7 + step, -12, 5, 11, 2);
-  roundedRect(ctx, "#314456", 2 - step, -12, 5, 11, 2);
-  roundedRect(ctx, "#182d3f", -7 + step, -4, 7, 4, 2);
-  roundedRect(ctx, "#182d3f", 2 - step, -4, 7, 4, 2);
+  if (!fallen) ellipse(ctx, 2, 0, 16, 1.5, "#234a6633");
+  for (const leg of [-1, 1]) {
+    ctx.save();
+    ctx.translate(4.5 * leg, -12);
+    if (fallen) {
+      // Kick the knees independently while lying on one side.
+      ctx.rotate(0.38 + leg * step * 0.65);
+    } else {
+      ctx.translate(-leg * step * 3, 0);
+    }
+    roundedRect(ctx, "#314456", -2.5, 0, 5, 11, 2);
+    roundedRect(ctx, "#182d3f", -2.5, 8, 7, 4, 2);
+    ctx.restore();
+  }
   roundedRect(ctx, "#dc5a49", -9, -27, 18, 17, 5);
   roundedRect(ctx, "#f68c3c", -8, -25, 15, 14, 3);
   roundedRect(ctx, "#ffe7a3", -8, -16, 15, 2, 1);
@@ -73,6 +90,11 @@ export function drawSanta(ctx, x, y, direction, phase, scraper) {
   polygon(ctx, "#b63843", -8, -33, -8, -40, -1, -44, 7, -40, 8, -33);
   roundedRect(ctx, "#fffdf8", -8, -36, 17, 4, 2);
   ellipse(ctx, -2, -44, 2.7, 2.7, "#fffdf8");
+  if (fallen) {
+    ctx.translate(7, -23);
+    ctx.rotate(-0.2 - swing * 0.85);
+    ctx.translate(-7, 23);
+  }
   ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(7, -23);

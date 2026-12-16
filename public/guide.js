@@ -57,20 +57,61 @@ function updateSound() {
 }
 music.addEventListener("play", updateSound);
 music.addEventListener("pause", updateSound);
-sound.addEventListener("click", async () => {
-  if (!music.paused) {
-    music.pause();
+
+// A first visit may require user activation even when sound is enabled.
+const preference = "paseo.music";
+const activation = new AbortController();
+function startOnGesture(event) {
+  if (
+    sound.contains(event.target) ||
+    event.repeat ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey
+  )
     return;
-  }
+  playMusic(true);
+}
+
+async function playMusic(automatic) {
   track.replaceChildren(...label);
   track.classList.remove("error");
   try {
     await music.play();
+    activation.abort();
   } catch (error) {
     if (error.name === "AbortError") return;
     updateSound();
+    if (automatic && error.name === "NotAllowedError") {
+      for (const type of ["click", "keydown", "touchend"]) {
+        document.addEventListener(type, startOnGesture, {
+          signal: activation.signal,
+        });
+      }
+      return;
+    }
     track.textContent = "Музыка не загрузилась. Нажми ещё раз";
     track.classList.add("error");
     setTimeout(() => track.classList.remove("error"), 3500);
   }
+}
+
+sound.addEventListener("click", () => {
+  activation.abort();
+  const turnOn = music.paused;
+  if (turnOn) playMusic(false);
+  else music.pause();
+  try {
+    localStorage.setItem(preference, turnOn ? "on" : "off");
+  } catch {
+    // The control still works if browser storage is disabled.
+  }
 });
+
+let enabled = true;
+try {
+  enabled = localStorage.getItem(preference) !== "off";
+} catch {
+  // Start with the default in private browsing.
+}
+if (enabled) playMusic(true);
