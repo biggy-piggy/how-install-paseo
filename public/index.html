@@ -290,15 +290,16 @@ printf '\n%s\n' 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zprofile</pre
           </p>
         </details>
         <p>
-          Теперь сделаем пустую папку для первого чата. Команда создаст её в
-          твоей домашней папке и сразу откроет в Терминале.
+          Команда создаст в «Документах» папку для первого чата и сразу перейдёт
+          в неё. Если Мак попросит разрешить Терминалу доступ к «Документам»,
+          нажми «Разрешить».
         </p>
         <div class="snippet">
           <div class="bar">
             <span>Терминал</span><button type="button">Скопировать</button>
           </div>
           <pre>
-mkdir -p "$HOME/paseo-test" &amp;&amp; cd "$HOME/paseo-test"</pre>
+mkdir -p "$HOME/Documents/paseo-test" &amp;&amp; cd "$HOME/Documents/paseo-test"</pre>
         </div>
         <p>
           Если перед знаком <code>%</code> появилось <code>paseo-test</code>, ты
@@ -375,11 +376,10 @@ mkdir -p "$HOME/paseo-test" &amp;&amp; cd "$HOME/paseo-test"</pre>
           </li>
           <li>
             В поле <strong>Search folders or enter a path</strong> вставь
-            <code>~/paseo-test</code>. Выбери папку
+            <code>~/Documents/paseo-test</code>. Выбери папку
             <strong>paseo-test</strong> и нажми <strong>Open project</strong>.
-            Если открылось обычное окно Finder, нажми <kbd>⌘ Shift H</kbd>,
-            чтобы перейти в домашнюю папку, выбери <strong>paseo-test</strong> и
-            нажми <strong>Открыть</strong>.
+            Если открылось окно Finder, открой «Документы», выбери
+            <strong>paseo-test</strong> и нажми <strong>Открыть</strong>.
           </li>
           <li>
             Если остались экраны про агентов и телефон, их можно пройти через
